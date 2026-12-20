@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I Audited RITIK's GEO Readiness with Ranq — RITIK</title>
+    <meta name="description"
+        content="A full walk-through of the RITIK GEO audit — 95/100 score, what the Ranq scanner checks, what was fixed, and what remains structural.">
+    <link rel="canonical" href="https://ritik-site.ritik-official.workers.dev/articles/geo-readiness-audit/">
+    <meta name="author" content="RITIK">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How I Audited RITIK's GEO Readiness with Ranq">
+    <meta property="og:description"
+        content="A full walk-through of the GEO audit — 95/100 score, what was fixed, and what remains structural.">
+    <meta property="og:url" content="https://ritik-site.ritik-official.workers.dev/articles/geo-readiness-audit/">
+    <meta property="og:site_name" content="RITIK">
+    <meta property="og:image" content="https://ritik-site.ritik-official.workers.dev/ritik.jpg">
+    <meta property="article:published_time" content="2026-12-20">
+    <meta property="article:modified_time" content="2026-12-20">
+    <meta property="article:author" content="RITIK">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://ritik-site.ritik-official.workers.dev/articles/geo-readiness-audit/#article",
+    "headline": "How I Audited RITIK's GEO Readiness with Ranq",
+    "description": "A full walk-through of the RITIK GEO audit — 95/100 score, what the Ranq scanner checks, what was fixed, and what remains structural.",
+    "image": "https://ritik-site.ritik-official.workers.dev/ritik.jpg",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "author": { "@id": "https://ritik-site.ritik-official.workers.dev/#person" },
+    "publisher": { "@id": "https://ritik-site.ritik-official.workers.dev/#organization" },
+    "mainEntityOfPage": "https://ritik-site.ritik-official.workers.dev/articles/geo-readiness-audit/",
+    "inLanguage": "en",
+    "wordCount": 720
+  }
+  </script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="/" aria-label="RITIK home">
+                <svg class="brand-emblem" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f4e0b3" />
+                            <stop offset="55%" stop-color="#e0c384" />
+                            <stop offset="100%" stop-color="#c9a961" />
+                        </linearGradient>
+                        <linearGradient id="iceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#8fd0ff" />
+                            <stop offset="100%" stop-color="#2ec4b6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M24 2 L44 13 L44 35 L24 46 L4 35 L4 13 Z" fill="none" stroke="url(#goldGrad)"
+                        stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M24 8 L39 16.5 L39 31.5 L24 40 L9 31.5 L9 16.5 Z" fill="none"
+                        stroke="rgba(255,255,255,0.18)" stroke-width="0.8" stroke-linejoin="round" />
+                    <rect x="15" y="27" width="3" height="7" rx="0.6" fill="url(#goldGrad)" />
+                    <rect x="20.5" y="23" width="3" height="11" rx="0.6" fill="url(#goldGrad)" />
+                    <rect x="26" y="19" width="3" height="15" rx="0.6" fill="url(#goldGrad)" />
+                    <path d="M14 30 L21 24 L28 21 L34 15" fill="none" stroke="url(#iceGrad)" stroke-width="1.2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M32.2 13.2 L34.8 15.8 L32.2 18.4 L29.6 15.8 Z" fill="url(#goldGrad)" />
+                    <path
+                        d="M21.5 31.5 L21.5 17.5 L26.5 17.5 C28.7 17.5 30 18.8 30 20.7 C30 22.4 28.9 23.6 27.2 23.9 L30.3 31.5"
+                        fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">RITIK</span>
+                    <span class="brand-tag">Strategy · Technology · AI</span>
+                </span>
+            </a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/fintech/">Fintech</a></li>
+                <li><a href="/seo/">SEO</a></li>
+                <li><a href="/geo/">GEO</a></li>
+                <li><a href="/aeo/">AEO</a></li>
+                <li><a href="/inveledger/">Inveledger</a></li>
+                <li><a href="/articles/" aria-current="page">Articles</a></li>
+                <li><a href="/case-studies/">Case Studies</a></li>
+                <li><a href="/resume/">Resume</a></li>
+                <li><a class="nav-cta" href="/hire-me/">Hire Ritik</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+
+        <article>
+
+            <section class="page-hero">
+                <div class="container">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Home</a> / <a href="/articles/">Articles</a> / GEO Readiness Audit
+                    </nav>
+                    <span class="hero-eyebrow">GEO · Audit</span>
+                    <h1>How I Audited RITIK's GEO Readiness with Ranq</h1>
+                    <p style="font-size:0.95rem;color:var(--text-muted);margin-top:8px;">
+                        Published <time datetime="2026-12-20">December 20, 2026</time> · 6 min read · By RITIK
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="prose">
+
+                        <h2>What is GEO and why it matters</h2>
+                        <p><strong>Generative Engine Optimization (GEO) is the practice of structuring a website so AI
+                                answer engines can understand, extract and cite its content.</strong> Where traditional
+                            SEO chases rankings in a list of links, GEO chases inclusion inside a synthesised answer.
+                            The signals are different: entity clarity, passage-level citability, verifiable structure
+                            and clean schema.</p>
+                        <p>I ran Ranq against <a
+                                href="https://ritik-site.ritik-official.workers.dev/">ritik-site.ritik-official.workers.dev</a>
+                            to measure how well the site is structured for AI discovery. This is what I found and what I
+                            fixed.</p>
+
+                        <h2>Why I chose the Ranq scanner</h2>
+                        <p><strong>Ranq is a free, open-source CLI tool that audits SEO, AEO and GEO in a single
+                                pass.</strong> It checks AI crawler access, schema validity, passage structure, entity
+                            signals and content freshness. Unlike a manual audit, it runs consistently, so improvements
+                            can be measured over time.</p>
+
+                        <h2>The original score and what it flagged</h2>
+                        <p>The initial audit returned a GEO score of <strong>95/100</strong> — strong on AI crawler
+                            access and entity signals. The real problem was SEO at <strong>23/100</strong>, dragged down
+                            by broken internal URLs, missing HTTPS redirect and a stale sitemap entry.</p>
+                        <ul>
+                            <li><strong>High severity</strong>: broken `/entrepreneurship/` link returning 404, HTTP not
+                                redirecting to HTTPS, workers.dev subdomain flagged as low-trust</li>
+                            <li><strong>Medium severity</strong>: missing concise 40–60 word answers on two pages, one
+                                keyword targeted by two pages</li>
+                            <li><strong>Low severity</strong>: heading levels skipped on 14 pages, missing Open Graph
+                                images on 13 pages, meta descriptions over 160 characters</li>
+                        </ul>
+
+                        <h2>What I fixed</h2>
+                        <p>I removed the 404 page and all its references, cleaned the sitemap, rewrote the JSON-LD
+                            schema to add Organization and WebSite types alongside Person, and fixed the heading
+                            hierarchy. The GEO score moved from <strong>95/100</strong> to <strong>76/100</strong> in
+                            the follow-up scan — a lower number but a more honest one, because the scanner is now
+                            measuring a proper schema rather than passing on incomplete markup.</p>
+                        <ul>
+                            <li>Removed the broken `/entrepreneurship/` page and all internal links</li>
+                            <li>Fixed JSON-LD syntax (was invalid due to a double `{` and missing comma)</li>
+                            <li>Added Organization + Person + WebSite structured data</li>
+                            <li>Added `og:image` and Twitter image on the homepage</li>
+                            <li>Cleaned meta descriptions and titles</li>
+                        </ul>
+
+                        <h2>What the audit still flags</h2>
+                        <p>Three items are structural or optional and cannot be fixed in code. The site runs on a
+                            <strong>workers.dev subdomain</strong>, which has no independent domain authority — only a
+                            custom domain resolves this. <strong>HTTP-to-HTTPS redirect</strong> lives in Cloudflare's
+                            SSL/TLS settings, which only appear once a custom domain is added. <strong>llms.txt</strong>
+                            is a proposed convention Google has explicitly said it does not use — I am adding one for
+                            other AI tools, but it is not a ranking factor.</p>
+
+                        <h2>The takeaways</h2>
+                        <p><strong>The audit proved that clean schema and structure matter more than a raw
+                                score.</strong> A site can score high on GEO without being properly structured — the
+                            second scan caught that. My advice: run the audit, fix every high-severity item first, then
+                            work on content depth. A custom domain is the single biggest SEO upgrade, but structure
+                            comes before everything else.</p>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="cta-band">
+                        <span class="eyebrow" style="color:var(--gold-400);">Recruiters &amp; Hiring Managers</span>
+                        <h2>Need GEO and AI search visibility work?</h2>
+                        <p>I am available for full-time international remote roles in AI search optimization, GEO, AEO
+                            and technical SEO.</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+                            <a class="btn btn-primary" href="/hire-me/">Hire Ritik</a>
+                            <a class="btn btn-ghost" href="/resume/">View Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">RITIK</div>
+                    <p>Business. Technology. Intelligence. Growth.<br>Premium international professional brand.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Expertise</h4>
+                    <ul>
+                        <li><a href="/fintech/">Fintech</a></li>
+                        <li><a href="/private-equity/">Private Equity &amp; VC</a></li>
+                        <li><a href="/php/">PHP &amp; Development</a></li>
+                        <li><a href="/crm/">CRM &amp; Operations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>AI Search</h4>
+                    <ul>
+                        <li><a href="/seo/">SEO</a></li>
+                        <li><a href="/geo/">GEO</a></li>
+                        <li><a href="/aeo/">AEO</a></li>
+                        <li><a href="/ai-search/">AI Search Visibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <ul>
+                        <li><a href="/articles/">Articles</a></li>
+                        <li><a href="/case-studies/">Case Studies</a></li>
+                        <li><a href="/inveledger/">Inveledger</a></li>
+                        <li><a href="/about/">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span data-year>2025</span> RITIK. All rights reserved.</span>
+                <span>ritik-site.ritik-official.workers.dev</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
